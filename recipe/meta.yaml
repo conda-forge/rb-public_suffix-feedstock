@@ -1,5 +1,5 @@
 {% set name = "public_suffix" %}
-{% set version = "7.0.2" %}
+{% set version = "7.1.0" %}
 
 package:
   name: rb-{{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://rubygems.org/downloads/{{ name }}-{{ version }}.gem
-  sha256: 9114090c8e4e7135c1fd0e7acfea33afaab38101884320c65aaa0ffb8e26a857
+  sha256: 065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
 
 build:
   noarch: generic
