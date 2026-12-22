@@ -1,0 +1,59 @@
+schema_version: 1
+
+context:
+  name: public_suffix
+  version: "7.1.0"
+  ruby_min: "3.3"
+
+package:
+  name: rb-public_suffix
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
+
+build:
+  number: 1
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/public_suffix.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r public_suffix -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r public_suffix -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/public_suffix
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE.txt
+  summary: PublicSuffix can parse and decompose a domain name into top level domain, domain and subdomains
+  documentation: https://rubydoc.info/gems/public_suffix
+  repository: https://github.com/weppos/publicsuffix
+
+extra:
+  recipe-maintainers:
+    - jdmarques
+    - sodre
+    - svengiegerich
+    - janjagusch
+    - conda-forge/ruby
